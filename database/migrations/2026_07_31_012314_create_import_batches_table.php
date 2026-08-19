@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('status')->default('pending');
             $table->timestamp('imported_at')->nullable();
             $table->timestamp('failed_at')->nullable();
+            $table->timestamp('started_at')->nullable();
+            $table->integer('total_rows')->default(0);
             $table->timestamps();
         });
     }

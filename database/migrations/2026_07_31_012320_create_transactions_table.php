@@ -14,12 +14,21 @@ return new class extends Migration
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('import_batch_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('customer_id')->constrained()->restrictOnDelete();
             $table->string('gateway');
             $table->string('gateway_transaction_id')->unique();
             $table->bigInteger('amount'); 
+            $table->bigInteger('fee')->default(0);
+            $table->bigInteger('net_amount')->default(0);
             $table->string('currency', 3); 
-            $table->string('status'); 
+            $table->string('status')->index(); 
             $table->timestamp('payment_date');
+            $table->string('type')->index();
+            $table->string('gateway_customer_id')->nullable()->index();
+            $table->string('description')->nullable();
+            $table->string('payment_method')->nullable();
+            $table->json('metadata')->nullable();
+            $table->text('gateway_message')->nullable();
             $table->timestamps();
         });
     }

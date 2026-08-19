@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('transactions', function (Blueprint $table) {
-            $table->text('gateway_message')->nullable();
+        Schema::table('import_batches', function (Blueprint $table) {
+            $table->string('original_file_name')->after('file_name')->nullable();
         });
     }
 
@@ -21,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('transactions', function (Blueprint $table) {
-            $table->dropColumn('gateway_message');
+        Schema::table('import_batches', function (Blueprint $table) {
+            $table->dropColumn('original_file_name');
         });
     }
 };

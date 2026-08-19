@@ -1,7 +1,6 @@
 <?php
 
+use App\Livewire\GatewayImporter;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', GatewayImporter::class)->name('gatewayimporter');
